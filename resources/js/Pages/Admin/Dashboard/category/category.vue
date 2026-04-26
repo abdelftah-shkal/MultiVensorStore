@@ -10,8 +10,19 @@
 
             <div class="flex items-center gap-3">
                 <Link :href="route('dashboard.categories.create')"
+                    v-if="!trash"
                     class="inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800">
                     Add Category
+                </Link>
+                <Link :href="route('dashboard.categories.trash')"
+                    v-if="!trash"
+                    class="inline-flex items-center rounded-md bg-gray-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800">
+                    Trash
+                </Link> 
+                <Link :href="route('dashboard.categories.index')"
+                    v-if="trash"
+                    class="inline-flex items-center rounded-md bg-gray-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800">
+                    Back to Categories
                 </Link>
             </div>
         </div>
@@ -163,7 +174,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">
                                 {{ formatDate(category.created_at) }}
                             </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
+                            <td class="whitespace-nowrap px-6 py-4 text-right" v-if="!trash">
                                 <div class="flex items-center justify-end gap-2">
                                     <Link :href="route('dashboard.categories.edit', category.id)"
                                         class="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">
@@ -173,6 +184,19 @@
                                         as="button"
                                         class="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-gray-800">
                                         Delete
+                                    </Link>
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap px-6 py-4 text-right" v-if="trash">
+                                <div class="flex items-center justify-end gap-2">
+                                    <Link :href="route('dashboard.categories.restore', category.id)" method="put"
+                                        class="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">
+                                        Restore
+                                    </Link>
+                                    <Link :href="route('dashboard.categories.forceDelete', category.id)" method="delete"
+                                        as="button"
+                                        class="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-gray-800">
+                                        Force Delete
                                     </Link>
                                 </div>
                             </td>
@@ -260,6 +284,10 @@ const props = defineProps({
         type: Object,
         default: () => ({}),
     },
+    trash:{
+        type: Boolean,
+        default: false,
+    }
 })
 
 const categories = computed(() => props.categories?.data ?? [])

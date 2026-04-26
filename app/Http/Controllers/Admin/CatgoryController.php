@@ -16,11 +16,11 @@ class CatgoryController extends Controller
     public function index(Request $request)
     {
         $categories = Catgory::query()
-        ->when($request->search, function ($q, $search) {
-            $q->where('name', 'like', "%{$search}%");
-        })
-        ->paginate(10)
-        ->withQueryString();;
+            ->when($request->search, function ($q, $search) {
+                $q->where('name', 'like', "%{$search}%");
+            })
+            ->paginate(10)
+            ->withQueryString();;
         return inertia('Admin/Dashboard/category/category', [
             'categories' => $categories,
             'filters' => [
@@ -114,10 +114,48 @@ class CatgoryController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(Catgory $category)
     {
         try {
-            $category = Catgory::findOrFail($id);
+            $category->delete();
+            return redirect()->route('dashboard.categories.index')->with('success', 'Category deleted successfully');
+        } catch (\Exception $e) {
+            return redirect()->route('dashboard.categories.index')->with('error', 'Category not found');
+        }
+    }
+
+    public function trash(Request $request)
+    {
+        $categories = Catgory::onlyTrashed()
+            ->when($request->search, function ($q, $search) {
+                $q->where('name', 'like', "%{$search}%");
+            })
+            ->paginate(10)
+            ->withQueryString();;
+        return inertia('Admin/Dashboard/category/category', [
+            'categories' => $categories,
+            'filters' => [
+                'search' => $request->search,
+            ],
+            'trash' =>true,
+        ]);
+    }
+
+    public function restore($id)
+    {
+        try {
+            $category = Catgory::onlyTrashed()->findOrFail($id);
+            $category->restore();
+            return redirect()->route('dashboard.categories.index')->with('success', 'Category restored successfully');
+        } catch (\Exception $e) {
+            return redirect()->route('dashboard.categories.index')->with('error', 'Category not found');
+        }
+    }
+
+    public function forceDelete($id)
+    {
+        try {
+            $category = Catgory::onlyTrashed()->findOrFail($id);
             $oldImage = $category->image;
             Catgory::destroy($id);
             if ($oldImage) {

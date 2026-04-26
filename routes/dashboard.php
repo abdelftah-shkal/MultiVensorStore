@@ -9,6 +9,9 @@ Route::group([
     'as' => 'dashboard.',
     'middleware' => 'auth',
 ], function () {
+    Route::get('categories/trash', [catgoryController::class, 'trash'])->name('categories.trash');
+    Route::put('categories/{category}/restore', [catgoryController::class, 'restore'])->name('categories.restore');
+    Route::delete('categories/{category}/force-delete', [catgoryController::class, 'forceDelete'])->name('categories.forceDelete');
     Route::resource('categories', catgoryController::class);
     Route::resource('admins', AdminController::class);
 });
