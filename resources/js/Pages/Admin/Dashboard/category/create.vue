@@ -309,14 +309,6 @@ onUnmounted(() => {
         URL.revokeObjectURL(previewImage.value)
     }
 })
-// watch(
-//     () => form.name,
-//     (value) => {
-//         if (!form.slug || form.slug === slugify(form.name)) {
-//             form.slug = slugify(value)
-//         }
-//     }
-// )
 
 const initials = computed(() => {
     if (!form.name) {

@@ -265,15 +265,6 @@ const handleFileChange = (e) => {
     form.image = e.target.files[0]
 }
 
-// watch(
-//     () => form.name,
-//     (value) => {
-//         if (!form.slug || form.slug === slugify(props.category?.name ?? '')) {
-//             form.slug = slugify(value)
-//         }
-//     }
-// )
-
 const initials = computed(() => {
     if (!form.name) {
         return 'NC'
@@ -301,11 +292,5 @@ const submit = () => {
     form.put(route('dashboard.categories.update', props.category.id))
 }
 
-// const slugify = (value) =>
-//     String(value ?? '')
-//         .toLowerCase()
-//         .trim()
-//         .replace(/[^a-z0-9\s-]/g, '')
-//         .replace(/\s+/g, '-')
-//         .replace(/-+/g, '-')
+
 </script>

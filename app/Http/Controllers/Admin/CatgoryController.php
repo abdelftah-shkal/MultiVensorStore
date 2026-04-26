@@ -13,11 +13,19 @@ class CatgoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $categories = Catgory::all();
+        $categories = Catgory::query()
+        ->when($request->search, function ($q, $search) {
+            $q->where('name', 'like', "%{$search}%");
+        })
+        ->paginate(10)
+        ->withQueryString();;
         return inertia('Admin/Dashboard/category/category', [
             'categories' => $categories,
+            'filters' => [
+                'search' => $request->search,
+            ],
         ]);
     }
 

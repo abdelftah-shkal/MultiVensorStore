@@ -253,12 +253,16 @@ defineOptions({
 
 const props = defineProps({
     categories: {
-        type: Array,
-        default: () => [],
+        type: Object,
+        default: () => ({ data: [] }),
+    },
+    filters: {
+        type: Object,
+        default: () => ({}),
     },
 })
 
-const categories = computed(() => props.categories ?? [])
+const categories = computed(() => props.categories?.data ?? [])
 
 const activeCategories = computed(() =>
     categories.value.filter((category) => {
