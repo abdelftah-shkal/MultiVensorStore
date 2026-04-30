@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\Intl\Countries;
+use Symfony\Component\Intl\Locales;
+
 
 class ProfileController extends Controller
 {
@@ -18,26 +21,33 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
-        return Inertia::render('Profile/Edit', [
+        $user = Auth::user()->load('profile');
+        
+        return Inertia::render('Admin/Dashboard/profile/edit', [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => session('status'),
+            "user" => $user,
+            'countries' => Countries::getNames(),
+            'locales'=> Locales::getNames(),
         ]);
     }
 
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(ProfileUpdateRequest $request): \Inertia\Response|\Illuminate\Http\RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $user->fill($request->validated());
+        $user->save();
+        
+        // Use updateOrCreate to handle users who don't have a profile yet
+        // $user->profile()->updateOrCreate(
+        //     ['user_id' => $user->id],
+        //     $request->validated()
+        // );
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
-        }
-
-        $request->user()->save();
-
-        return Redirect::route('profile.edit');
+        return Redirect::back()->with('success', 'Profile updated successfully');
     }
 
     /**

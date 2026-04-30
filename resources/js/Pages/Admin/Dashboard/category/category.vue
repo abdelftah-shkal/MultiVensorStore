@@ -222,6 +222,30 @@
                     </Link>
                 </div>
             </div>
+
+            <div
+                v-if="paginationLinks.length"
+                class="flex flex-col gap-4 border-t border-gray-200 px-6 py-4 md:flex-row md:items-center md:justify-between"
+            >
+                <div class="text-sm text-gray-500">
+                    Showing {{ paginationMeta.from ?? 0 }} to {{ paginationMeta.to ?? 0 }} of
+                    {{ paginationMeta.total ?? categories.length }} categories
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <component
+                        :is="link.url ? Link : 'span'"
+                        v-for="(link, index) in paginationLinks"
+                        :key="`${index}-${link.label}`"
+                        :href="link.url || undefined"
+                        preserve-scroll
+                        class="inline-flex min-w-10 items-center justify-center rounded-md border px-3 py-2 text-sm transition"
+                        :class="linkClasses(link)"
+                    >
+                        <span v-html="link.label" />
+                    </component>
+                </div>
+            </div>
         </div>
     </main>
 </template>
@@ -291,6 +315,12 @@ const props = defineProps({
 })
 
 const categories = computed(() => props.categories?.data ?? [])
+const paginationLinks = computed(() => props.categories?.links ?? [])
+const paginationMeta = computed(() => ({
+    from: props.categories?.from,
+    to: props.categories?.to,
+    total: props.categories?.total,
+}))
 
 const activeCategories = computed(() =>
     categories.value.filter((category) => {
@@ -364,5 +394,17 @@ const formatDate = (value) => {
         month: 'short',
         day: 'numeric',
     })
+}
+
+const linkClasses = (link) => {
+    if (!link.url) {
+        return 'cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400'
+    }
+
+    if (link.active) {
+        return 'border-gray-900 bg-gray-900 text-white'
+    }
+
+    return 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
 }
 </script>

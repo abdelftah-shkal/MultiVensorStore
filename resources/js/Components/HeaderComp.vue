@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue';
-import { router } from '@inertiajs/vue3';
+import { router,Link } from '@inertiajs/vue3';
 import { debounce } from 'lodash';
 
 const props = defineProps({
@@ -67,7 +67,7 @@ watch(search, (value) => {
                     <div class="h-8 w-8 rounded-full bg-gray-300 flex items-center justify-center">
                         <span class="text-sm font-medium text-gray-700">{{ user?.name?.charAt(0) || 'A' }}</span>
                     </div>
-                    <span class="text-sm font-medium text-gray-700">{{ user?.name || 'Guest' }}</span>
+                    <Link :href="route('profile.edit')" class="text-sm font-medium text-gray-700 ">{{ user?.name || 'Guest' }}</Link>
                 </div>
             </div>
         </div>
