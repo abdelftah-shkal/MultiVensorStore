@@ -44,7 +44,10 @@ class AdminController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $tag = Tag::findOrFail($id);
+        return Inertia::render('Admin/Dashboard/tags/edit', [
+            "tag"=>$tag
+        ]); 
     }
 
     /**

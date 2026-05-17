@@ -4,6 +4,8 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\isAdmain;
+use App\Http\Middleware\lastVisit;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,12 +17,20 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
+            lastVisit::class
         ]);
 
         $middleware->web(append: [
             HandleInertiaRequests::class,
+
         ]);
-    })
+
+        $middleware->alias([
+            'admin'=>isAdmain::class,
+            'lastVisit'=>lastVisit::class,
+
+        ]);
+        })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

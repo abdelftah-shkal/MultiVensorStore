@@ -6,6 +6,10 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Inertia\Inertia;
+use App\Models\Catgory;
+use App\Models\Tag;
+use Illuminate\Support\Str;
+
 
 class ProductController extends Controller
 {
@@ -18,7 +22,7 @@ class ProductController extends Controller
             ->when($request->search, function ($q, $search) {
                 $q->where('name', 'like', "%{$search}%");
             })
-            ->with(['category:id,name','store:id,name'])
+            ->with(['category:id,name', 'store:id,name'])
             ->paginate(10)
             ->withQueryString();
         return inertia('Admin/Dashboard/product/index', [
@@ -58,7 +62,11 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        //
+
+        return inertia('Admin/Dashboard/product/edit', [
+            "product" => $product,
+            "categories" => Catgory::all("id", "name"),
+        ]);
     }
 
     /**
@@ -66,7 +74,27 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        //
+        $request->validate([
+            "name" => "required",
+            "description" => "required",
+            "price" => "required",
+            "image" => "required",
+            "category_id" => "required",
+        ]);
+        $saved_tags = Tag::pluck("name");
+        $tag_ids = [];
+        $tags = json_decode($request->tags);
+        foreach ($tags as $tag) {
+            $slug = Str::slug($tag->value);
+            $tag_in_db = $saved_tags->where("name", $slug)->first();
+            if (!$tag_in_db) {
+                $tag = Tag::create(["name" => $tag->value, "slug" => $slug]);
+            }
+            $tag_ids[] = $tag->id;
+        }
+        $product->tags()->sync($tag_ids);
+        $product->update($request->except('tags'));
+        return redirect()->route("dashboard.products.index");
     }
 
     /**

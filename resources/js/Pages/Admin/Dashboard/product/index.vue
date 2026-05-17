@@ -114,6 +114,9 @@
                             <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                 Created
                             </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                                Actions
+                            </th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 bg-white">
@@ -179,6 +182,26 @@
                             </td>
                             <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">
                                 {{ formatDate(product.created_at) }}
+                            </td>
+                            <td class="whitespace-nowrap px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <Link
+                                        :href="route('dashboard.products.edit', product.id)"
+                                        as="button"
+                                        class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-500"
+                                    >
+                                        Edit    
+                                    </Link>
+                                    <Link
+                                        method="delete" 
+                                        as="button"
+                                        :href="route('dashboard.products.destroy', product.id)"
+                                        preserve-scroll
+                                        class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-500"
+                                    >
+                                        Delete
+                                    </Link>
+                                </div>
                             </td>
                         </tr>
                     </tbody>
