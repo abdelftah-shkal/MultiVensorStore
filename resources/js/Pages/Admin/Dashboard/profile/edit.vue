@@ -12,7 +12,7 @@
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
             <!-- Left Side: Avatar / Summary -->
             <div class="col-span-1 space-y-6">
-                <div class="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                <div class="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <div class="relative h-32 bg-gradient-to-r from-indigo-500 to-purple-600"></div>
                     <div class="px-6 pb-6 pt-0 text-center">
                         <div class="-mt-12 mb-4 flex justify-center">
@@ -30,7 +30,7 @@
                     </div>
                 </div>
 
-                <div class="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+                <div class="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
                     <h4 class="font-semibold text-gray-900">Quick Actions</h4>
                     <div class="mt-4 space-y-3">
                         <a href="#personal-info" class="flex items-center text-sm font-medium text-gray-600 transition-colors hover:text-indigo-600">
@@ -47,7 +47,7 @@
 
             <!-- Right Side: Form -->
             <div class="col-span-1 lg:col-span-2 space-y-8">
-                <div id="personal-info" class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                <div id="personal-info" class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <div class="border-b border-gray-100 px-8 py-6">
                         <h3 class="text-lg font-semibold text-gray-900">Personal Information</h3>
                         <p class="mt-1 text-sm text-gray-500">Update your personal details and how we can reach you.</p>
@@ -190,7 +190,7 @@
                             <button type="button" @click="form.reset()" class="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                                 Reset
                             </button>
-                            <button type="submit" :disabled="form.processing" class="inline-flex items-center justify-center rounded-xl border border-transparent bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:from-indigo-700 hover:to-purple-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-75">
+                            <button type="submit" :disabled="form.processing" class="inline-flex items-center justify-center rounded-xl border border-transparent bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-[background-color,box-shadow] hover:from-indigo-700 hover:to-purple-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-75">
                                 <svg v-if="form.processing" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -202,7 +202,7 @@
                 </div>
                 
                 <!-- Delete Account Section -->
-                <div id="delete-account" class="rounded-3xl border border-red-100 bg-white shadow-sm transition-all hover:shadow-md">
+                <div id="delete-account" class="rounded-3xl border border-red-100 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <div class="border-b border-red-100 px-8 py-6">
                         <h3 class="text-lg font-semibold text-red-600">Delete Account</h3>
                         <p class="mt-1 text-sm text-gray-500">Permanently delete your account and all of its data.</p>
@@ -223,7 +223,7 @@
                         <div class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm transition-opacity"></div>
                         <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
                             <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-                                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-gray-100">
+                                <div class="relative transform overflow-hidden rounded-2xl border border-gray-100 bg-white text-left shadow-2xl transition-[opacity,transform] sm:my-8 sm:w-full sm:max-w-lg">
                                     <form @submit.prevent="deleteUser" class="p-8">
                                         <div class="flex items-start">
                                             <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">

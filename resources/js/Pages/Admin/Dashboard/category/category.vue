@@ -89,7 +89,9 @@
                 </div>
                 <div class="w-full max-w-sm">
                     <div class="relative">
-                        <input type="text" placeholder="Search categories..."
+                        <label for="category-search" class="sr-only">Search categories</label>
+                        <input id="category-search" type="text" placeholder="Search categories…"
+                            aria-label="Search categories"
                             class="w-full rounded-md border border-gray-300 py-2 pl-10 pr-4 text-sm focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-400" />
                         <svg class="absolute left-3 top-2.5 h-4 w-4 text-gray-400" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
@@ -136,6 +138,9 @@
                                 <div v-if="category.image" class="flex items-center gap-3">
                                     <img class="relative inline-block h-24 w-24 rounded-2xl object-cover object-center"
                                         :alt="category.name"
+                                        width="96"
+                                        height="96"
+                                        loading="lazy"
                                         :src="`/storage/${category.image}`" />
                                 </div>
                             </td>
@@ -180,11 +185,11 @@
                                         class="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">
                                         Edit
                                     </Link>
-                                    <Link :href="route('dashboard.categories.destroy', category.id)" method="delete"
-                                        as="button"
+                                    <button type="button"
+                                        @click="deleteCategory(category)"
                                         class="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-gray-800">
                                         Delete
-                                    </Link>
+                                    </button>
                                 </div>
                             </td>
                             <td class="whitespace-nowrap px-6 py-4 text-right" v-if="trash">
@@ -193,11 +198,11 @@
                                         class="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">
                                         Restore
                                     </Link>
-                                    <Link :href="route('dashboard.categories.forceDelete', category.id)" method="delete"
-                                        as="button"
+                                    <button type="button"
+                                        @click="forceDeleteCategory(category)"
                                         class="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-gray-800">
                                         Force Delete
-                                    </Link>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -239,7 +244,7 @@
                         :key="`${index}-${link.label}`"
                         :href="link.url || undefined"
                         preserve-scroll
-                        class="inline-flex min-w-10 items-center justify-center rounded-md border px-3 py-2 text-sm transition"
+                        class="inline-flex min-w-10 items-center justify-center rounded-md border px-3 py-2 text-sm transition-colors"
                         :class="linkClasses(link)"
                     >
                         <span v-html="link.label" />
@@ -253,8 +258,9 @@
 
 <script setup>
 import { computed, h } from 'vue'
-import { Link } from '@inertiajs/vue3'
+import { Link, router, usePage } from '@inertiajs/vue3'
 import Layout from '../../Layouts/dashborad.vue'
+import { formatDate as formatAppDate } from '@/lib/intl'
 
 defineOptions({
     layout: (h, page) =>
@@ -313,6 +319,8 @@ const props = defineProps({
         default: false,
     }
 })
+
+const page = usePage()
 
 const categories = computed(() => props.categories?.data ?? [])
 const paginationLinks = computed(() => props.categories?.links ?? [])
@@ -378,23 +386,7 @@ const statusClasses = (status) => {
     return 'bg-gray-100 text-gray-600'
 }
 
-const formatDate = (value) => {
-    if (!value) {
-        return '-'
-    }
-
-    const date = new Date(value)
-
-    if (Number.isNaN(date.getTime())) {
-        return value
-    }
-
-    return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-    })
-}
+const formatDate = (value) => formatAppDate(value, page)
 
 const linkClasses = (link) => {
     if (!link.url) {
@@ -406,5 +398,25 @@ const linkClasses = (link) => {
     }
 
     return 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+}
+
+const deleteCategory = (category) => {
+    if (!window.confirm(`Delete "${category.name || 'this category'}"? You can restore it from trash later.`)) {
+        return
+    }
+
+    router.delete(route('dashboard.categories.destroy', category.id), {
+        preserveScroll: true,
+    })
+}
+
+const forceDeleteCategory = (category) => {
+    if (!window.confirm(`Permanently delete "${category.name || 'this category'}"? This action cannot be undone.`)) {
+        return
+    }
+
+    router.delete(route('dashboard.categories.forceDelete', category.id), {
+        preserveScroll: true,
+    })
 }
 </script>

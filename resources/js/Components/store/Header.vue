@@ -1,111 +1,109 @@
 <script setup>
-import { ref } from 'vue'
-import { Link } from '@inertiajs/vue3'
+import { computed } from 'vue'
+import { Link, usePage } from '@inertiajs/vue3'
 
-const currencies = ['$ USD', 'EUR', '$ CAD']
-const languages = ['English', 'Arabic', 'French']
+const page = usePage()
 
-const cartItems = ref([
-    {
-        id: 1,
-        title: 'Apple Watch Series 6',
-        quantity: 1,
-        amount: '$99.00',
-        image: '/assets/images/header/cart-items/item1.jpg',
-    },
-    {
-        id: 2,
-        title: 'Wi-Fi Smart Camera',
-        quantity: 1,
-        amount: '$35.00',
-        image: '/assets/images/header/cart-items/item2.jpg',
-    },
-])
+const cartItems = computed(() => page.props.cart?.items ?? [])
+const cartCount = computed(() => page.props.cart?.count ?? 0)
+const isAuthenticated = computed(() => Boolean(page.props.auth?.user))
+const userName = computed(() => page.props.auth?.user?.name ?? 'Account')
 </script>
 
 <template>
-    <header class="header navbar-area">
-        <div class="topbar">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 col-md-4 col-12">
-                        <ul class="menu-top-link d-flex gap-2 list-unstyled mb-0">
-                            <li>
-                                <select class="form-select">
-                                    <option v-for="currency in currencies" :key="currency">
-                                        {{ currency }}
-                                    </option>
-                                </select>
-                            </li>
+    <header class="sticky top-0 z-40 border-b border-white/8 bg-[#0f1413]/84 backdrop-blur-xl">
+        <div class="store-container py-4">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex items-center justify-between gap-4">
+                    <Link href="/" class="flex items-center gap-3">
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-2xl text-lg font-bold text-[#003732]"
+                            style="background: linear-gradient(135deg, var(--store-primary), var(--store-secondary));"
+                        >
+                            M
+                        </div>
+                        <div>
+                            <p class="text-lg font-bold text-[#dee4e1]">Lumina Commerce</p>
+                            <p class="text-sm text-[#879391]">Premium multi-vendor marketplace</p>
+                        </div>
+                    </Link>
 
-                            <li>
-                                <select class="form-select">
-                                    <option v-for="language in languages" :key="language">
-                                        {{ language }}
-                                    </option>
-                                </select>
-                            </li>
-                        </ul>
-                    </div>
+                    <Link
+                        :href="route('cart.index')"
+                        class="relative inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[#dee4e1] shadow-sm lg:hidden"
+                    >
+                        Cart
+                        <span class="ml-2 inline-flex min-w-6 items-center justify-center rounded-full bg-[#ffb95f]/15 px-2 py-1 text-xs font-bold text-[#ffddb8]">
+                            {{ cartCount }}
+                        </span>
+                    </Link>
+                </div>
 
-                    <div class="col-lg-4 col-md-4 col-12 text-center">
-                        <Link href="/">Home</Link>
-                        <a href="#featured-products" class="ms-3">Products</a>
-                        <a href="#newsletter" class="ms-3">Newsletter</a>
-                    </div>
+                <nav class="flex flex-wrap items-center gap-3 text-sm font-medium text-[#bcc9c6]">
+                    <Link href="/" class="rounded-full px-4 py-2 hover:bg-white/5 hover:text-[#dee4e1]">
+                        Home
+                    </Link>
+                    <Link :href="route('products.index')" class="rounded-full px-4 py-2 hover:bg-white/5 hover:text-[#dee4e1]">
+                        Products
+                    </Link>
+                    <Link :href="route('cart.index')" class="rounded-full px-4 py-2 hover:bg-white/5 hover:text-[#dee4e1]">
+                        Cart
+                    </Link>
+                </nav>
 
-                    <div class="col-lg-4 col-md-4 col-12 text-end">
-                        <Link href="/login">Sign In</Link>
-                        <Link href="/register" class="ms-3">Register</Link>
-                    </div>
+                <div class="hidden items-center gap-3 lg:flex">
+                    <Link
+                        :href="route('cart.index')"
+                        class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[#dee4e1] shadow-sm"
+                    >
+                        <span>Cart</span>
+                        <span class="store-badge">{{ cartCount }} item<span v-if="cartCount !== 1">s</span></span>
+                    </Link>
+
+                    <template v-if="isAuthenticated">
+                        <Link
+                            href="/profile"
+                            class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-semibold text-[#dee4e1] ring-1 ring-white/10"
+                        >
+                            {{ userName }}
+                        </Link>
+                    </template>
+                    <template v-else>
+                        <Link href="/login" class="store-btn store-btn-ghost">Sign In</Link>
+                        <Link href="/register" class="store-btn store-btn-primary">Create Account</Link>
+                    </template>
                 </div>
             </div>
-        </div>
 
-        <div class="header-middle">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-3 col-md-3 col-7">
-                        <Link href="/" class="navbar-brand">
-                            <img src="/assets/images/logo/logo.svg" alt="Logo">
-                        </Link>
-                    </div>
-
-                    <div class="col-lg-5 col-md-7 d-xs-none">
-                        <div class="navbar-search search-style-5">
-                            <div class="search-input">
-                                <input type="text" placeholder="Search">
-                            </div>
-
-                            <div class="search-btn">
-                                <button type="button">
-                                    <i class="lni lni-search-alt"></i>
-                                </button>
-                            </div>
+            <div v-if="cartItems.length" class="mt-4 hidden lg:block">
+                <div class="store-glass rounded-[24px] p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <p class="text-sm font-semibold text-[#dee4e1]">Current cart</p>
+                            <p class="text-sm text-[#879391]">Items currently stored in the active cart.</p>
                         </div>
-                    </div>
 
-                    <div class="col-lg-4 col-md-2 col-5">
-                        <div class="navbar-cart">
-                            <div class="cart-items">
-                                <button type="button" class="main-btn border-0 bg-transparent">
-                                    <i class="lni lni-cart"></i>
-                                    <span class="total-items">{{ cartItems.length }}</span>
-                                </button>
-
-                                <div class="shopping-item">
-                                    <ul class="shopping-list">
-                                        <li v-for="item in cartItems" :key="item.id">
-                                            <div class="cart-img-head">
-                                                <img :src="item.image" :alt="item.title">
-                                            </div>
-
-                                            <div class="content">
-                                                <h4>{{ item.title }}</h4>
-                                                <p class="quantity">{{ item.quantity }}x - {{ item.amount }}</p>
-                                            </div>
-                                        </li>
-                                    </ul>
+                        <div class="flex flex-1 flex-wrap gap-3 lg:justify-end">
+                            <div
+                                v-for="item in cartItems.slice(0, 3)"
+                                :key="item.id"
+                                class="flex min-w-[220px] items-center gap-3 rounded-2xl border border-white/8 bg-black/10 px-3 py-2"
+                            >
+                                <img
+                                    :src="item.product?.image_url"
+                                    :alt="item.product?.name"
+                                    width="48"
+                                    height="48"
+                                    loading="lazy"
+                                    class="h-12 w-12 rounded-xl object-cover"
+                                >
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-semibold text-[#dee4e1]">
+                                        {{ item.product?.name }}
+                                    </p>
+                                    <p class="text-xs text-[#879391]">
+                                        {{ item.quantity }} x {{ item.product?.price }}
+                                    </p>
                                 </div>
                             </div>
                         </div>

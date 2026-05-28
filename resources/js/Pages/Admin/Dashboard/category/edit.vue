@@ -72,18 +72,23 @@
                                     Image Path
                                 </label>
 
-                                <input @change="handleFileChange" type="file"
-                                    class="w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-400" 
-                                    />
+                                <input
+                                    @change="handleFileChange"
+                                    type="file"
+                                    class="w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-400"
+                                />
                                 <p v-if="form.errors.image" class="mt-2 text-sm text-red-600">
                                     {{ form.errors.image }}
                                 </p>
                             </div>
-                            <div>
-                                <div v-if="form.image" class="flex items-center gap-3">
-                                    <img class="relative inline-block h-24 w-24 rounded-2xl object-cover object-center"
-                                        :alt="category.name" :src="`/storage/${form.image}`" />
-                                </div>
+                            <div v-if="previewImageUrl" class="flex items-center gap-3">
+                                <img
+                                    class="relative inline-block h-24 w-24 rounded-2xl object-cover object-center"
+                                    :alt="form.name || 'Category image'"
+                                    :src="previewImageUrl"
+                                    width="96"
+                                    height="96"
+                                />
                             </div>
                         </div>
 
@@ -103,7 +108,7 @@
                     <div class="flex flex-wrap items-center gap-3 border-t border-gray-200 pt-6">
                         <button type="submit" :disabled="form.processing"
                             class="inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-70">
-                            {{ form.processing ? 'Updating...' : 'Update' }}
+                            {{ form.processing ? 'Updating…' : 'Update' }}
                         </button>
 
                         <Link :href="route('dashboard.categories.index')"
@@ -177,7 +182,7 @@
 </template>
 
 <script setup>
-import { computed, h, watch } from 'vue'
+import { computed, h, onUnmounted, ref } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
 import Layout from '../../Layouts/dashborad.vue'
 
@@ -261,9 +266,24 @@ const form = useForm({
     parent_id: props.category?.parent_id ?? null,
 })
 
+const previewImageUrl = ref(props.category?.image ? `/storage/${props.category.image}` : null)
+
 const handleFileChange = (e) => {
-    form.image = e.target.files[0]
+    const [file] = e.target.files ?? []
+    form.image = file ?? null
+
+    if (previewImageUrl.value?.startsWith('blob:')) {
+        URL.revokeObjectURL(previewImageUrl.value)
+    }
+
+    previewImageUrl.value = file ? URL.createObjectURL(file) : (props.category?.image ? `/storage/${props.category.image}` : null)
 }
+
+onUnmounted(() => {
+    if (previewImageUrl.value?.startsWith('blob:')) {
+        URL.revokeObjectURL(previewImageUrl.value)
+    }
+})
 
 const initials = computed(() => {
     if (!form.name) {
@@ -291,6 +311,4 @@ const parentLabel = computed(() => {
 const submit = () => {
     form.put(route('dashboard.categories.update', props.category.id))
 }
-
-
 </script>

@@ -47,7 +47,6 @@ const form = useForm({
                     class="mt-1 block w-full"
                     v-model="form.name"
                     required
-                    autofocus
                     autocomplete="name"
                 />
 
@@ -85,6 +84,7 @@ const form = useForm({
                 <div
                     v-show="status === 'verification-link-sent'"
                     class="mt-2 text-sm font-medium text-green-600"
+                    aria-live="polite"
                 >
                     A new verification link has been sent to your email address.
                 </div>

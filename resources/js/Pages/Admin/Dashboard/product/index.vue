@@ -127,6 +127,9 @@
                                         <img
                                             :src="`/storage/${product.image}`"
                                             :alt="product.name"
+                                            width="64"
+                                            height="64"
+                                            loading="lazy"
                                             class="h-full w-full object-cover"
                                         />
                                     </div>
@@ -187,20 +190,17 @@
                                 <div class="flex items-center gap-2">
                                     <Link
                                         :href="route('dashboard.products.edit', product.id)"
-                                        as="button"
                                         class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-500"
                                     >
-                                        Edit    
+                                        Edit
                                     </Link>
-                                    <Link
-                                        method="delete" 
-                                        as="button"
-                                        :href="route('dashboard.products.destroy', product.id)"
-                                        preserve-scroll
+                                    <button
+                                        type="button"
+                                        @click="deleteProduct(product)"
                                         class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-500"
                                     >
                                         Delete
-                                    </Link>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -237,7 +237,7 @@
                         :key="`${index}-${link.label}`"
                         :href="link.url || undefined"
                         preserve-scroll
-                        class="inline-flex min-w-10 items-center justify-center rounded-md border px-3 py-2 text-sm transition"
+                        class="inline-flex min-w-10 items-center justify-center rounded-md border px-3 py-2 text-sm transition-colors"
                         :class="linkClasses(link)"
                     >
                         <span v-html="link.label" />
@@ -250,8 +250,9 @@
 
 <script setup>
 import { computed, h } from 'vue'
-import { Link } from '@inertiajs/vue3'
+import { Link, router, usePage } from '@inertiajs/vue3'
 import Layout from '../../Layouts/dashborad.vue'
+import { formatCurrency as formatAppCurrency, formatDate as formatAppDate } from '@/lib/intl'
 
 defineOptions({
     layout: (h, page) =>
@@ -307,6 +308,8 @@ const props = defineProps({
     },
 })
 
+const page = usePage()
+
 const products = computed(() => props.products?.data ?? [])
 const paginationLinks = computed(() => props.products?.links ?? [])
 const productsMeta = computed(() => ({
@@ -348,18 +351,10 @@ const truncateText = (value, maxLength = 80) => {
         return 'No description available'
     }
 
-    return value.length > maxLength ? `${value.slice(0, maxLength)}...` : value
+    return value.length > maxLength ? `${value.slice(0, maxLength)}…` : value
 }
 
-const formatCurrency = (value) => {
-    const amount = Number(value ?? 0)
-
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        minimumFractionDigits: 2,
-    }).format(Number.isNaN(amount) ? 0 : amount)
-}
+const formatCurrency = (value) => formatAppCurrency(value, page)
 
 const formatRating = (value) => {
     const rating = Number(value ?? 0)
@@ -385,23 +380,7 @@ const featuredClasses = (featured) => (featured
     ? 'bg-gray-900 text-white'
     : 'bg-gray-100 text-gray-700')
 
-const formatDate = (value) => {
-    if (!value) {
-        return '-'
-    }
-
-    const date = new Date(value)
-
-    if (Number.isNaN(date.getTime())) {
-        return value
-    }
-
-    return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-    })
-}
+const formatDate = (value) => formatAppDate(value, page)
 
 const linkClasses = (link) => {
     if (!link.url) {
@@ -413,5 +392,15 @@ const linkClasses = (link) => {
     }
 
     return 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+}
+
+const deleteProduct = (product) => {
+    if (!window.confirm(`Delete "${product.name || 'this product'}"? This action cannot be undone.`)) {
+        return
+    }
+
+    router.delete(route('dashboard.products.destroy', product.id), {
+        preserveScroll: true,
+    })
 }
 </script>

@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Catgory;
+use App\Models\Product;
+use App\Models\Store;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 class AdminController extends Controller
@@ -12,7 +15,26 @@ class AdminController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Admin/Dashboard/index');
+        $productsQuery = Product::query();
+        $categoriesQuery = Catgory::query();
+        $storesQuery = Store::query();
+
+        return Inertia::render('Admin/Dashboard/index', [
+            'stats' => [
+                'products' => (clone $productsQuery)->count(),
+                'activeProducts' => (clone $productsQuery)->where('status', 'active')->count(),
+                'categories' => (clone $categoriesQuery)->count(),
+                'stores' => (clone $storesQuery)->count(),
+                'lowStockProducts' => (clone $productsQuery)->where('stock', '<=', 5)->count(),
+            ],
+            'recentProducts' => Product::with(['category:id,name', 'store:id,name'])
+                ->latest()
+                ->limit(5)
+                ->get(),
+            'recentCategories' => Catgory::latest()
+                ->limit(5)
+                ->get(['id', 'name', 'slug', 'status', 'created_at']),
+        ]);
     }
 
     /**

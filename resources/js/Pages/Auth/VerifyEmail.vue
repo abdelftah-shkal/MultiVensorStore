@@ -34,6 +34,7 @@ const verificationLinkSent = computed(
         <div
             class="mb-4 text-sm font-medium text-green-600"
             v-if="verificationLinkSent"
+            aria-live="polite"
         >
             A new verification link has been sent to the email address you
             provided during registration.

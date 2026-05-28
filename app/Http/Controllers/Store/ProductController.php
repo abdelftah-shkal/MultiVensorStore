@@ -10,7 +10,7 @@ class ProductController extends Controller
 {
     public function index()
     {   
-        $products = Product::with('category')->get();
+        $products = Product::with('category')->active()->get();
         return inertia('Front/Product/index', [
             'products' => $products
         ]);

@@ -39,7 +39,10 @@ class Product extends Model
     {
         return $this->belongsTo(Catgory::class);
     }
-
+    public function cart()
+    {
+        return $this->hasMany(Cart::class);
+    }
     public function tags()
     {
         return $this->belongsToMany(
@@ -75,13 +78,13 @@ class Product extends Model
             }
         );
     }
-    protected function price(): Attribute
+    protected function priceCurrency(): Attribute
     {
         return Attribute::make(
             get: fn($value) => Currency::format($value)
         );
     }
-    protected function comparePrice(): Attribute
+    protected function comparePriceCurrency(): Attribute
     {
         return Attribute::make(
             get: function ($value) {

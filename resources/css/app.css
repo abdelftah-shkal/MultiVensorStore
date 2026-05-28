@@ -1,3 +1,249 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :root {
+        --store-bg: #0f1413;
+        --store-surface: rgba(23, 29, 28, 0.72);
+        --store-surface-strong: rgba(27, 33, 32, 0.92);
+        --store-surface-high: rgba(38, 43, 42, 0.82);
+        --store-border: rgba(135, 147, 145, 0.22);
+        --store-border-strong: rgba(222, 228, 225, 0.10);
+        --store-text: #dee4e1;
+        --store-text-soft: #bcc9c6;
+        --store-text-muted: #879391;
+        --store-primary: #6bd8cb;
+        --store-primary-strong: #29a195;
+        --store-secondary: #ffb95f;
+        --store-secondary-strong: #ee9800;
+        --store-danger: #ffb4ab;
+        --store-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        --store-shadow-soft: 0 12px 38px rgba(0, 0, 0, 0.24);
+        --store-radius: 24px;
+        --store-radius-sm: 16px;
+        --store-radius-lg: 32px;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background:
+            radial-gradient(circle at top left, rgba(107, 216, 203, 0.14), transparent 30%),
+            radial-gradient(circle at top right, rgba(255, 185, 95, 0.10), transparent 22%),
+            radial-gradient(circle at bottom right, rgba(41, 161, 149, 0.12), transparent 28%),
+            var(--store-bg);
+        color: var(--store-text);
+        font-family: Inter, Figtree, 'Segoe UI', sans-serif;
+    }
+
+    a {
+        @apply transition-colors duration-200;
+    }
+
+    ::selection {
+        background: rgba(107, 216, 203, 0.28);
+        color: var(--store-text);
+    }
+}
+
+@layer components {
+    .store-shell {
+        @apply min-h-screen;
+    }
+
+    .store-container {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .store-page {
+        @apply py-10 sm:py-14;
+    }
+
+    .store-surface {
+        background: var(--store-surface);
+        border: 1px solid var(--store-border);
+        border-radius: var(--store-radius);
+        box-shadow: var(--store-shadow);
+        backdrop-filter: blur(12px);
+    }
+
+    .store-surface-strong {
+        background: var(--store-surface-strong);
+        border: 1px solid var(--store-border-strong);
+        border-radius: calc(var(--store-radius) - 4px);
+        box-shadow: var(--store-shadow-soft);
+        backdrop-filter: blur(12px);
+    }
+
+    .store-glass {
+        background: linear-gradient(145deg, rgba(48, 54, 53, 0.62), rgba(23, 29, 28, 0.76));
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(222, 228, 225, 0.12);
+        box-shadow: var(--store-shadow-soft);
+    }
+
+    .store-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200;
+    }
+
+    .store-btn-primary {
+        background: linear-gradient(135deg, var(--store-primary), var(--store-primary-strong));
+        color: #003732;
+        box-shadow: 0 12px 34px rgba(41, 161, 149, 0.30);
+    }
+
+    .store-btn-primary:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.04);
+    }
+
+    .store-btn-secondary {
+        background: linear-gradient(135deg, rgba(255, 185, 95, 0.24), rgba(238, 152, 0, 0.22));
+        color: #ffddb8;
+        border: 1px solid rgba(255, 185, 95, 0.26);
+    }
+
+    .store-btn-secondary:hover {
+        transform: translateY(-1px);
+    }
+
+    .store-btn-ghost {
+        @apply border;
+        background: rgba(23, 29, 28, 0.55);
+        border-color: rgba(107, 216, 203, 0.28);
+        color: var(--store-text);
+        backdrop-filter: blur(8px);
+    }
+
+    .store-btn-ghost:hover {
+        background: rgba(27, 33, 32, 0.84);
+    }
+
+    .store-input {
+        @apply w-full rounded-full border px-4 py-3 text-sm transition duration-200 focus:outline-none focus:ring-2;
+        background: rgba(15, 20, 19, 0.9);
+        border-color: rgba(135, 147, 145, 0.24);
+        color: var(--store-text);
+        --tw-ring-color: rgba(107, 216, 203, 0.26);
+    }
+
+    .store-label {
+        @apply mb-2 block text-sm font-semibold;
+        color: var(--store-text);
+    }
+
+    .store-eyebrow {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em];
+        background: rgba(107, 216, 203, 0.10);
+        color: var(--store-primary);
+    }
+
+    .store-title {
+        @apply text-3xl font-bold tracking-tight sm:text-4xl;
+        color: var(--store-text);
+    }
+
+    .store-copy {
+        @apply text-base leading-7 sm:text-lg;
+        color: var(--store-text-soft);
+    }
+
+    .store-muted {
+        color: var(--store-text-soft);
+    }
+
+    .store-meta {
+        color: var(--store-text-muted);
+    }
+
+    .store-divider {
+        @apply border-t;
+        border-color: rgba(222, 228, 225, 0.06);
+    }
+
+    .store-badge {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+        background: rgba(255, 185, 95, 0.12);
+        color: #ffddb8;
+    }
+
+    .store-hero {
+        background:
+            radial-gradient(circle at top left, rgba(107, 216, 203, 0.18), transparent 28%),
+            radial-gradient(circle at bottom right, rgba(255, 185, 95, 0.16), transparent 24%),
+            linear-gradient(145deg, rgba(27, 33, 32, 0.96), rgba(15, 20, 19, 0.96));
+        color: var(--store-text);
+        border: 1px solid rgba(222, 228, 225, 0.08);
+        backdrop-filter: blur(12px);
+    }
+
+    .dashboard-shell {
+        background:
+            radial-gradient(circle at top left, rgba(107, 216, 203, 0.10), transparent 26%),
+            radial-gradient(circle at bottom right, rgba(255, 185, 95, 0.08), transparent 24%),
+            var(--store-bg);
+    }
+
+    .dashboard-sidebar {
+        background: rgba(10, 15, 14, 0.88);
+        border-right: 1px solid rgba(222, 228, 225, 0.08);
+        backdrop-filter: blur(14px);
+    }
+
+    .dashboard-table-row {
+        border-top: 1px solid rgba(241, 245, 249, 0.05);
+    }
+
+    .dashboard-table-row:hover {
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .dashboard-input {
+        @apply w-full rounded-2xl border px-4 py-3 text-sm transition duration-200 focus:outline-none focus:ring-2;
+        background: rgba(15, 20, 19, 0.92);
+        border-color: rgba(135, 147, 145, 0.22);
+        color: var(--store-text);
+        --tw-ring-color: rgba(107, 216, 203, 0.26);
+    }
+
+    .dashboard-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold transition duration-200;
+    }
+
+    .dashboard-btn-primary {
+        background: linear-gradient(135deg, var(--store-primary), var(--store-primary-strong));
+        color: #003732;
+    }
+
+    .dashboard-btn-secondary {
+        background: rgba(23, 29, 28, 0.72);
+        color: var(--store-text);
+        border: 1px solid rgba(107, 216, 203, 0.18);
+        backdrop-filter: blur(8px);
+    }
+
+    .dashboard-chip {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+        background: rgba(222, 228, 225, 0.06);
+        color: var(--store-text-soft);
+    }
+}
+
+@layer utilities {
+    .store-shadow-soft {
+        box-shadow: var(--store-shadow-soft);
+    }
+
+    .store-shadow-lift {
+        transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .store-shadow-lift:hover {
+        transform: translateY(-4px) scale(1.02);
+        border-color: rgba(107, 216, 203, 0.30);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+    }
+}

@@ -36,8 +36,6 @@
                             </p>
                         </div>
 
-
-
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Status
@@ -68,8 +66,6 @@
                             </p>
                         </div>
 
-
-
                         <div class="md:col-span-2">
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Description
@@ -83,25 +79,22 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-
-                        <!-- Upload Section -->
+                    <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
                         <div>
                             <label class="mb-2 block text-sm font-semibold text-gray-700">
                                 Category Image
                             </label>
 
-                            <!-- Upload Box -->
                             <div
-                                class="relative flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-gray-300 rounded-2xl cursor-pointer hover:border-gray-400 transition bg-gray-50">
+                                class="relative flex h-44 w-full cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 transition hover:border-gray-400">
                                 <input type="file" @change="handleFileChange"
-                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                                    class="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
 
                                 <div class="text-center">
                                     <p class="text-sm text-gray-500">
                                         Drag & drop or click to upload
                                     </p>
-                                    <p class="text-xs text-gray-400 mt-1">
+                                    <p class="mt-1 text-xs text-gray-400">
                                         PNG, JPG up to 2MB
                                     </p>
                                 </div>
@@ -112,35 +105,36 @@
                             </p>
                         </div>
 
-                        <!-- Preview Section -->
                         <div class="flex flex-col items-center">
                             <label class="mb-2 block text-sm font-semibold text-gray-700">
                                 Preview
                             </label>
 
                             <div
-                                class="relative w-44 h-44 rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white flex items-center justify-center">
-                                <img v-if="previewImage" :src="previewImage" :alt="form.name"
-                                    class="w-full h-full object-cover" />
+                                class="relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                                <img v-if="previewImage" :src="previewImage" :alt="form.name" width="176" height="176"
+                                    class="h-full w-full object-cover" />
 
-                                <span v-else class="text-gray-400 text-sm">
+                                <span v-else class="text-sm text-gray-400">
                                     No Image
                                 </span>
 
-                                <!-- Delete Button -->
-                                <button v-if="previewImage" @click="previewImage = null; form.image = null"
-                                    class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-md hover:bg-black">
-                                    ✕
+                                <button
+                                    v-if="previewImage"
+                                    type="button"
+                                    @click="clearPreview"
+                                    class="absolute right-2 top-2 rounded-md bg-black/60 px-2 py-1 text-xs text-white hover:bg-black"
+                                >
+                                    ×
                                 </button>
                             </div>
                         </div>
-
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 border-t border-gray-200 pt-6">
                         <button type="submit" :disabled="form.processing"
                             class="inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-70">
-                            {{ form.processing ? 'Saving...' : 'Save Category' }}
+                            {{ form.processing ? 'Saving…' : 'Save Category' }}
                         </button>
 
                         <Link :href="route('dashboard.categories.index')"
@@ -214,7 +208,7 @@
 </template>
 
 <script setup>
-import { computed, h, watch, onUnmounted, ref } from 'vue'
+import { computed, h, onUnmounted, ref } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
 import Layout from '../../Layouts/dashborad.vue'
 
@@ -296,14 +290,26 @@ const form = useForm({
 
 const previewImage = ref(null)
 
-
 const handleFileChange = (e) => {
-    form.image = e.target.files[0]
+    const [file] = e.target.files ?? []
+    form.image = file ?? null
+
     if (previewImage.value) {
         URL.revokeObjectURL(previewImage.value)
     }
-    previewImage.value = URL.createObjectURL(e.target.files[0])
+
+    previewImage.value = file ? URL.createObjectURL(file) : null
 }
+
+const clearPreview = () => {
+    if (previewImage.value) {
+        URL.revokeObjectURL(previewImage.value)
+    }
+
+    previewImage.value = null
+    form.image = null
+}
+
 onUnmounted(() => {
     if (previewImage.value) {
         URL.revokeObjectURL(previewImage.value)
@@ -336,6 +342,4 @@ const parentLabel = computed(() => {
 const submit = () => {
     form.post(route('dashboard.categories.store'))
 }
-
-
 </script>

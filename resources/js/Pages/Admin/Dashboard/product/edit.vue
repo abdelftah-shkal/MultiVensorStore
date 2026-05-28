@@ -17,7 +17,7 @@
                 <button
                     @click="submit"
                     :disabled="form.processing"
-                    class="inline-flex items-center justify-center rounded-xl border border-transparent bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:from-indigo-700 hover:to-purple-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-75"
+                    class="inline-flex items-center justify-center rounded-xl border border-transparent bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-[background-color,box-shadow] hover:from-indigo-700 hover:to-purple-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-75"
                 >
                     <svg v-if="form.processing" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -31,7 +31,7 @@
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
             <div class="col-span-1 lg:col-span-2 space-y-8">
                 <!-- General Information -->
-                <div class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                <div class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <div class="border-b border-gray-100 px-8 py-6">
                         <h3 class="text-lg font-semibold text-gray-900">General Information</h3>
                     </div>
@@ -50,7 +50,7 @@
                         <div>
                             <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
                             <div class="mt-1">
-                                <textarea id="description" v-model="form.description" rows="4" class="block w-full rounded-xl border-gray-300 px-4 py-3 shadow-sm transition-colors focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Describe the product details..."></textarea>
+                                <textarea id="description" v-model="form.description" rows="4" class="block w-full rounded-xl border-gray-300 px-4 py-3 shadow-sm transition-colors focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Describe the product details…"></textarea>
                             </div>
                             <div v-if="form.errors.description" class="mt-1 text-sm text-red-600">{{ form.errors.description }}</div>
                         </div>
@@ -65,7 +65,7 @@
                 </div>
 
                 <!-- Pricing & Media -->
-                <div class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                <div class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <div class="border-b border-gray-100 px-8 py-6">
                         <h3 class="text-lg font-semibold text-gray-900">Pricing & Media</h3>
                     </div>
@@ -100,7 +100,7 @@
             <!-- Sidebar -->
             <div class="col-span-1 space-y-8">
                 <!-- Organization -->
-                <div class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                <div class="rounded-3xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <div class="border-b border-gray-100 px-8 py-6">
                         <h3 class="text-lg font-semibold text-gray-900">Organization</h3>
                     </div>

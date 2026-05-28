@@ -52,4 +52,8 @@ class User extends Authenticatable
     {
         return $this->HasOne(Profile::class,'user_id','id')->withDefault();
     }
+    public function cart()
+    {
+        return $this->hasMany(Cart::class);
+    }
 }

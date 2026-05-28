@@ -1,18 +1,20 @@
 <script setup>
 import Header from '@/Components/store/Header.vue'
 import Footer from '@/Components/store/Footer.vue'
-import '../../../public/assets/css/bootstrap.min.css'
-import '../../../public/assets/css/LineIcons.3.0.css'
-import '../../../public/assets/css/tiny-slider.css'
-import '../../../public/assets/css/glightbox.min.css'
-import '../../../public/assets/css/main.css'
 </script>
 
 <template>
-    <div>
+    <div class="store-shell">
+        <a
+            href="#main-content"
+            class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gray-900"
+        >
+            Skip to main content
+        </a>
+
         <Header />
 
-        <main>
+        <main id="main-content">
             <slot />
         </main>
 

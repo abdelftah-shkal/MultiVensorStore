@@ -1,62 +1,66 @@
 <template>
-    <div class="min-h-screen bg-gray-50">
-        <!-- Sidebar -->
-        <aside class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200">
-            <div class="flex flex-col h-full">
-                <!-- Logo -->
-                <div class="h-16 flex items-center px-6 border-b border-gray-200">
-                    <h1 class="text-lg font-semibold text-gray-900">Admin Panel</h1>
+    <div class="dashboard-shell min-h-screen">
+        <aside class="dashboard-sidebar fixed inset-y-0 left-0 hidden w-72 xl:flex">
+            <div class="flex h-full w-full flex-col">
+                <div class="border-b border-white/8 px-6 py-6">
+                    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#879391]">Lumina Commerce</p>
+                    <h1 class="mt-3 text-2xl font-bold text-[#dee4e1]">Admin Console</h1>
+                    <p class="mt-2 text-sm leading-6 text-[#879391]">
+                        Real catalog data, dark glass interface, and no placeholder metrics.
+                    </p>
                 </div>
 
-                <!-- Navigation -->
                 <NavigatorComp :navLinks="navLinks" />
-            
-                <!-- Settings -->
-                <div class="space-y-1 border-t border-gray-200 px-4 py-4">
-                    <button type="button" class="flex w-full items-center rounded-md px-4 py-2.5 text-left text-sm font-medium text-gray-400">
-                        <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.375-1.358 2.426-1.358 2.801 0a1.785 1.785 0 003.042 1.258c1.204.667 1.204 2.485 0 3.152a1.785 1.785 0 00-.768 3.042c-1.358.375-1.358 2.426 0 2.801a1.785 1.785 0 001.258 3.042c.667 1.204.667 1.204 0 2.485a1.785 1.785 0 00-3.042 1.258c-.375 1.358-2.426 1.358-2.801 0a1.785 1.785 0 00-3.042-1.258c-1.204-.667-1.204-2.485 0-3.152a1.785 1.785 0 00.768-3.042c1.358-.375 1.358-2.426 0-2.801a1.785 1.785 0 00-1.258-3.042c-.667-1.204-.667-1.204 0-2.485a1.785 1.785 0 003.042-1.258z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H8" />
-                        </svg>
-                        Settings
-                    </button>
-                    <Link :href="route('logout')" method="post" as="button" class="flex w-full items-center rounded-md px-4 py-2.5 text-left text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700">
+
+                <div class="space-y-3 border-t border-white/8 px-4 py-4">
+                    <Link
+                        :href="route('home')"
+                        class="dashboard-btn dashboard-btn-secondary w-full"
+                    >
+                        Open storefront
+                    </Link>
+                    <Link
+                        :href="route('logout')"
+                        method="post"
+                        as="button"
+                        class="dashboard-btn w-full border border-[#ffb4ab]/25 bg-[#ffb4ab]/10 text-[#ffb4ab]"
+                    >
                         Logout
                     </Link>
                 </div>
             </div>
         </aside>
 
-        <!-- Main Content -->
-        <div class="pl-64">
-            <!-- Top Header -->
-            <HeaderComp :user="user" :url="page.url" :filters="page.props.filters ?? {}" />
-            <div v-if="flash.success || flash.error" class="px-8 pt-6">
+        <div class="xl:pl-72">
+            <HeaderComp :user="user" :url="page.url" :filters="page.props.filters ?? {}">
+                <template #breadcrumb>
+                    <slot name="breadcrumb" />
+                </template>
+            </HeaderComp>
+
+            <div v-if="flash.success || flash.error" class="px-6 pt-6 xl:px-8">
                 <div
                     v-if="flash.success"
-                    class="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800"
+                    class="store-surface rounded-2xl border border-[#6bd8cb]/20 px-4 py-3 text-sm font-medium text-[#89f5e7]"
                 >
                     {{ flash.success }}
                 </div>
 
                 <div
                     v-if="flash.error"
-                    class="mt-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                    class="store-surface mt-3 rounded-2xl border border-[#ffb4ab]/20 px-4 py-3 text-sm font-medium text-[#ffdad6]"
                 >
                     {{ flash.error }}
                 </div>
             </div>
 
-            <!-- Dashboard Content Slot -->
             <slot />
         </div>
     </div>
 </template>
 
-
 <script setup>
-import { Link } from '@inertiajs/vue3'
-import { usePage } from '@inertiajs/vue3'
+import { Link, usePage } from '@inertiajs/vue3'
 import { computed } from 'vue'
 import NavigatorComp from '@/Components/NavigatorComp.vue'
 import HeaderComp from '@/Components/HeaderComp.vue'
@@ -70,26 +74,19 @@ const navLinks = [
         href: 'dashboard.admins.index',
         name: 'Dashboard',
         pattern: 'dashboard.admins.*',
-        SvgIconPath: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'
+        SvgIconPath: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
     },
     {
         href: 'dashboard.categories.index',
         name: 'Categories',
         pattern: 'dashboard.categories.*',
-        SvgIconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
+        SvgIconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
     },
     {
         href: 'dashboard.products.index',
         name: 'Products',
         pattern: 'dashboard.products.*',
-        SvgIconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
-    }
-
-
-
+        SvgIconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+    },
 ]
-const navLinkClass = (pattern) =>
-    route().current(pattern)
-        ? 'flex items-center rounded-md bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-900'
-        : 'flex items-center rounded-md px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 hover:text-gray-900'
 </script>
