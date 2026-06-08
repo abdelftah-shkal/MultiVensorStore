@@ -57,11 +57,11 @@ const addToCart = (productId) => {
         <div class="space-y-4 px-1 pt-5">
             <div class="flex items-center justify-between gap-3">
                 <span class="store-eyebrow">{{ productCategory }}</span>
-                <span class="text-sm font-semibold text-[#879391]">{{ reviewLabel }}</span>
+                <span class="text-sm font-semibold truncate text-[#879391]">{{ reviewLabel }}</span>
             </div>
 
             <div class="space-y-2">
-                <Link :href="route('products.show', product.slug)" class="block text-xl font-bold text-[#dee4e1]">
+                <Link :href="route('products.show', product.slug)" class="block truncate text-xl font-bold text-[#dee4e1]">
                     {{ product.name }}
                 </Link>
 

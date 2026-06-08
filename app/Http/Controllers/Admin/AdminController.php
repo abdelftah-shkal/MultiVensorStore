@@ -25,7 +25,7 @@ class AdminController extends Controller
                 'activeProducts' => (clone $productsQuery)->where('status', 'active')->count(),
                 'categories' => (clone $categoriesQuery)->count(),
                 'stores' => (clone $storesQuery)->count(),
-                'lowStockProducts' => (clone $productsQuery)->where('stock', '<=', 5)->count(),
+                'lowStockProducts' => (clone $productsQuery)->where('quantity', '<=', 5)->count(),
             ],
             'recentProducts' => Product::with(['category:id,name', 'store:id,name'])
                 ->latest()

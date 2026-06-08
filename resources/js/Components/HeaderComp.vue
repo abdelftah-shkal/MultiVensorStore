@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { router, Link } from '@inertiajs/vue3'
 import { debounce } from 'lodash'
+import NotificationIcon from '@/Components/NotificationIcon.vue'
 
 const props = defineProps({
     user: {
@@ -63,6 +64,7 @@ watch(search, (value) => {
             </div>
 
             <div class="flex items-center gap-3 self-start">
+                <NotificationIcon />
                 <div class="dashboard-chip">Admin workspace</div>
                 <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 backdrop-blur">
                     <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#6bd8cb]/15 text-sm font-semibold text-[#6bd8cb]">

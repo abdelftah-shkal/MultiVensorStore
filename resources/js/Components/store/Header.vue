@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
+import CartDropdown from './CartDropdown.vue'
+import NotificationIcon from '@/Components/NotificationIcon.vue'
 
 const page = usePage()
 
@@ -52,13 +54,8 @@ const userName = computed(() => page.props.auth?.user?.name ?? 'Account')
                 </nav>
 
                 <div class="hidden items-center gap-3 lg:flex">
-                    <Link
-                        :href="route('cart.index')"
-                        class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[#dee4e1] shadow-sm"
-                    >
-                        <span>Cart</span>
-                        <span class="store-badge">{{ cartCount }} item<span v-if="cartCount !== 1">s</span></span>
-                    </Link>
+                    <NotificationIcon />
+                    <CartDropdown :items="cartItems" :cart-count="cartCount" />
 
                     <template v-if="isAuthenticated">
                         <Link
@@ -75,41 +72,7 @@ const userName = computed(() => page.props.auth?.user?.name ?? 'Account')
                 </div>
             </div>
 
-            <div v-if="cartItems.length" class="mt-4 hidden lg:block">
-                <div class="store-glass rounded-[24px] p-4">
-                    <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <p class="text-sm font-semibold text-[#dee4e1]">Current cart</p>
-                            <p class="text-sm text-[#879391]">Items currently stored in the active cart.</p>
-                        </div>
 
-                        <div class="flex flex-1 flex-wrap gap-3 lg:justify-end">
-                            <div
-                                v-for="item in cartItems.slice(0, 3)"
-                                :key="item.id"
-                                class="flex min-w-[220px] items-center gap-3 rounded-2xl border border-white/8 bg-black/10 px-3 py-2"
-                            >
-                                <img
-                                    :src="item.product?.image_url"
-                                    :alt="item.product?.name"
-                                    width="48"
-                                    height="48"
-                                    loading="lazy"
-                                    class="h-12 w-12 rounded-xl object-cover"
-                                >
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-[#dee4e1]">
-                                        {{ item.product?.name }}
-                                    </p>
-                                    <p class="text-xs text-[#879391]">
-                                        {{ item.quantity }} x {{ item.product?.price }}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </header>
 </template>

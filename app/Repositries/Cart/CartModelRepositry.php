@@ -22,7 +22,7 @@ class CartModelRepositry implements CartRepositryIntrface
     public function get(): Collection
     {
         if (!$this->items->count()) {
-            $this->items = Cart::with('product:id,name,slug,price,image')->get();
+            $this->items = Cart::with('product:id,name,slug,price,image,store_id')->get();
         }
 
         return $this->items;

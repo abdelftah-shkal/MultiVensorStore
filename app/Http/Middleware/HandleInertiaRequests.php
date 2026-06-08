@@ -30,7 +30,7 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $cartItems = Cart::with('product:id,name,slug,price,image')
+        $cartItems = Cart::with('product:id,name,slug,price,image,store_id')
             ->get()
             ->map(function (Cart $item) {
                 return [
@@ -68,6 +68,13 @@ class HandleInertiaRequests extends Middleware
                 'items' => $cartItems,
                 'count' => $cartItems->sum('quantity'),
             ],
+            'notifications' => fn () => $request->user()
+                ? $request->user()
+                    ->unreadNotifications()
+                    ->latest()
+                    ->take(10)
+                    ->get()
+                : [],
         ];
     }
 }
